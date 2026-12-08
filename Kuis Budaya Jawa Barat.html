@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Budaya Jawa Barat</title>
+<meta name="claude:search" content="Kuis interaktif bergaya Quizizz atau Wayground dengan 40 soal pilihan ganda tentang legenda Jawa Barat (Telaga Warna, Situ Bagendit, Sangkuriang, Ciung Wanara, Lutung Kasarung) dan seni Sunda (Sisingaan, Kuda Lumping, Wayang Golek). Ada timer, poin kecepatan, streak, avatar, dan leaderboard melawan pemain bot. Latar ungu dengan empat tombol jawaban berwarna.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a1f8d;--bg2:#5d2ca8;--card:#fff;--ink:#2b1356;--muted:#6d5a94;--line:#e3d9f3;--gold:#ffc83d;--ok:#1f9d63;--bad:#e5484d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1155;--bg2:#3a1a72;--card:#241342;--ink:#f1e9ff;--muted:#b7a5dc;--line:#43296f}}
+:root[data-theme="dark"]{--bg:#2a1155;--bg2:#3a1a72;--card:#241342;--ink:#f1e9ff;--muted:#b7a5dc;--line:#43296f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:700 17px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+h1,h2,.d{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;margin:0;line-height:1.1}
+h1{font-size:clamp(34px,9vw,52px)}
+button,input{font:inherit}
+button{cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:var(--card);color:var(--ink);border-radius:18px;padding:20px}
+.sub{color:#d8c8f5;font-weight:500;margin:8px 0 20px}
+.lbl{display:block;color:var(--muted);font-size:14px;margin:14px 0 6px}
+input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:transparent;color:var(--ink);font-weight:700}
+.avs{display:flex;flex-wrap:wrap;gap:8px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--line);font-size:26px;display:grid;place-items:center}
+.av[aria-pressed=true]{outline:3px solid var(--bg2);background:var(--gold)}
+.modes{display:grid;gap:10px;margin-top:6px}
+.mode{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:left}
+.mode span{font-weight:500;color:#d8c8f5;font-size:15px}
+.mode:hover{background:#7340c4}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pill{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.pill.g{background:var(--gold);color:#3a2500}
+.sp{flex:1}
+.ring{--p:360deg;width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--gold) var(--p),rgba(255,255,255,.2) 0);display:grid;place-items:center}
+.ring b{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:"Baloo 2";font-size:20px}
+.q{font-size:clamp(20px,4.8vw,26px);font-family:"Baloo 2";font-weight:700;line-height:1.25}
+.tag{display:inline-block;background:var(--line);color:var(--muted);border-radius:999px;font-size:13px;padding:2px 12px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;border-radius:14px;padding:14px;min-height:78px;box-shadow:0 5px 0 rgba(0,0,0,.28);position:relative}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.opt i{flex:none;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.28);display:grid;place-items:center;font-style:normal;font-family:"Baloo 2";font-size:18px}
+.c0{background:#e5484d}.c1{background:#3b6fe0}.c2{background:#f5b324;color:#3a2500}.c3{background:#1f9d63}
+.opt:disabled{cursor:default;box-shadow:none;transform:translateY(4px)}
+.opt.dim{opacity:.35}
+.opt.right::after,.opt.wrong::after{content:"✓";position:absolute;right:12px;top:8px;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;font-size:18px}
+.opt.wrong::after{content:"✗";color:var(--bad)}
+.fb{margin-top:16px;border-radius:16px;padding:16px;color:var(--ink);background:var(--card)}
+.fb.ok{border-left:8px solid var(--ok)}.fb.bad{border-left:8px solid var(--bad)}
+.fb h2{font-size:26px}.fb .pts{color:var(--ok)}.fb.bad h2{color:var(--bad)}
+.fb p{font-weight:500;color:var(--muted);margin:4px 0 12px}
+.lb{display:grid;gap:6px;margin:12px 0}
+.lb div{display:flex;align-items:center;gap:10px;background:var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.lb div.me{background:var(--gold);color:#3a2500}
+.lb .r{width:22px;font-family:"Baloo 2"}.lb .n{flex:1}
+.btn{background:var(--gold);color:#3a2500;border-radius:14px;padding:13px 24px;font-weight:800;box-shadow:0 4px 0 #c79000}
+.btn.alt{background:var(--bg2);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:18px 0 8px;text-align:center}
+.pod div{flex:1;max-width:150px;border-radius:14px 14px 0 0;padding:10px 6px;background:var(--bg2)}
+.pod .p1{background:var(--gold);color:#3a2500;padding-top:26px;padding-bottom:30px}
+.pod .p2{padding-bottom:16px}
+.pod em{display:block;font-size:34px;font-style:normal}
+.big{font-family:"Baloo 2";font-size:clamp(46px,14vw,72px);line-height:1;color:var(--gold)}
+.rv{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;margin-top:10px}
+.rv .a{color:var(--ok)}.rv .w{color:var(--bad);font-size:15px}.rv small{display:block;color:var(--muted);font-weight:500}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<canvas id="cf" aria-hidden="true"></canvas>
+<script>
+const Q=[
+["L","Apa tema utama presentasi “Jejak Imtaq di Tanah Pasundan”?",["Menggali nilai keimanan, ketaqwaan, dan akhlak dari 5 legenda besar Jawa Barat","Sejarah berdirinya kerajaan-kerajaan di Jawa Barat","Wisata alam gunung dan danau di Jawa Barat","Perkembangan musik tradisional Sunda"],"Subjudul slide pembuka menyebut keimanan, ketaqwaan, dan akhlak dari 5 legenda besar."],
+["L","Menurut materi, cerita rakyat Jawa Barat sejatinya adalah...",["Kompas moral warisan leluhur","Dongeng pengantar tidur","Catatan resmi sejarah kerajaan","Hiburan rakyat tanpa pesan"],"Cerita rakyat bukan sekadar dongeng pengantar tidur, melainkan kompas moral warisan leluhur."],
+["L","Manakah yang BUKAN termasuk 4 Pilar Spiritual Nusantara?",["Kecerdasan berhitung","Rasa syukur","Kejujuran","Kerendahan hati"],"Empat pilarnya: rasa syukur, kejujuran, ketaatan kepada YME, dan kerendahan hati."],
+["L","Pilar “Rasa Syukur” berarti...",["Menerima dan menjaga anugerah Tuhan dengan ikhlas","Mempertahankan kebenaran meski diasingkan","Tunduk pada hukum alam dan Ketetapan Ilahi","Menjauhi sifat kikir, tamak, dan sombong"],"Rasa syukur adalah menerima dan menjaga anugerah Tuhan dengan ikhlas."],
+["L","Pilar “Kerendahan Hati” berarti...",["Menjauhi sifat kikir, tamak, dan sombong","Mempertahankan kebenaran meski diasingkan","Menerima dan menjaga anugerah Tuhan","Tunduk pada hukum alam"],"Kerendahan hati berarti menjauhi sifat kikir, tamak, dan sombong."],
+["L","Siapa raja dalam legenda Telaga Warna?",["Prabu Suwartalaya dari Kerajaan Kutatanggeuhan","Prabu Siliwangi dari Pajajaran","Prabu Gilingwesi dari Majapahit","Prabu Anggalarang dari Kendan"],"Prabu Suwartalaya memohon keturunan dan doanya dijawab oleh Tuhan Yang Maha Kuasa."],
+["L","Apa penyakit hati dalam legenda Telaga Warna?",["Kufur nikmat (menolak pemberian)","Tamak dan kikir","Hawa nafsu dan sombong","Dusta dan intrik kekuasaan"],"Sang putri menolak dan membuang hadiah perhiasan, wujud keangkuhan yang merusak anugerah."],
+["L","Pesan imtaq (takeaway) Telaga Warna adalah...",["Keberkahan yang tidak disyukuri akan berubah menjadi air mata dan bencana","Harta adalah titipan yang harus mengalir","Kejujuran adalah pemegang tahta di akhir cerita","Tuhan melihat hati dan amal, bukan rupa"],"Obatnya rasa syukur; akibat kufur nikmat adalah air mata bencana (danau)."],
+["L","Siapa Nyi Endit dalam legenda Situ Bagendit?",["Janda kaya raya di Garut","Putri raja yang membuang perhiasan","Ibu kandung yang hendak dinikahi anaknya","Pewaris tahta Kerajaan Galuh"],"Nyi Endit adalah janda kaya raya di Garut yang memonopoli kekayaan desa."],
+["L","Bagaimana Nyi Endit memonopoli kekayaan desa?",["Lewat hutang berbunga tinggi dan kekerasan tukang pukul","Dengan berdagang secara jujur","Dengan mewarisi tahta kerajaan","Dengan membendung sungai dalam semalam"],"Ia menjadi rentenir: hutang berbunga tinggi dan kekerasan tukang pukul."],
+["L","Pesan imtaq Situ Bagendit tentang harta adalah...",["Harta adalah titipan yang harus mengalir, bukan alat penindasan","Harta adalah ukuran kemuliaan seseorang","Harta sebaiknya ditimbun untuk masa depan","Harta hanya pantas dimiliki penguasa"],"Obat imtaq-nya sedekah dan rendah hati; akibat tamak dan kikir adalah tenggelam oleh beban."],
+["L","Apa yang dipaksakan Sangkuriang dalam legendanya?",["Menikahi ibu kandung sendiri dan membendung sungai dalam semalam","Menimbun harta dengan hutang berbunga","Membuang perhiasan hadiah dari ayahnya","Merebut tahta Kerajaan Galuh"],"Sangkuriang memaksakan kehendak dan mengerahkan kekuatan gaib; ini pilar ketaatan kepada Tuhan YME."],
+["L","Sangkuriang menendang perahu hingga terbalik. Hal ini melambangkan...",["Hilangnya ketaqwaan karena akal sehat dikuasai hawa nafsu","Kerendahan hati seorang pangeran","Rasa syukur atas anugerah","Kejujuran yang dipertahankan"],"Kemarahan itu simbol akal sehat yang dikuasai hawa nafsu melampaui batas syariat."],
+["L","Menurut matriks Cermin Jiwa, akibat hawa nafsu dan sombong pada Sangkuriang adalah...",["Terjungkir (gunung berapi)","Tahta runtuh","Tenggelam oleh beban","Air mata bencana (danau)"],"Sangkuriang: hawa nafsu dan sombong, akibatnya terjungkir; obatnya taat pada syariat/kodrat."],
+["L","Apa yang terjadi pada sang pewaris dalam legenda Ciung Wanara?",["Identitas aslinya dibuang ke sungai demi kekuasaan","Ia disihir menjadi kera","Ia menolak perhiasan dari raja","Ia menimbun harta dari rentenir"],"Perebutan tahta di Kerajaan Galuh; identitas sang pewaris dibuang ke sungai."],
+["L","Apa arti “daya apung ilahiah” dalam Ciung Wanara?",["Kebenaran selalu menemukan jalannya, seperti bayi yang selamat dari arus","Perahu yang tahan banjir","Kekuatan gaib membendung sungai","Berkah harta yang mengalir"],"Kebenaran memiliki daya apung ilahiah; ia selalu menemukan jalannya."],
+["L","Obat imtaq untuk penyakit dusta dan intrik kekuasaan adalah...",["Kejujuran mutlak","Rasa syukur","Sedekah dan rendah hati","Taqwa dan ikhlas"],"Akibat dusta dan intrik adalah tahta runtuh; obatnya kejujuran mutlak (pilar 2)."],
+["L","Siapa Lutung Kasarung sebenarnya?",["Pangeran Guruminda yang turun ke dunia dalam wujud kera kasar","Raja Kerajaan Kutatanggeuhan","Rentenir kaya di Garut","Pewaris Galuh yang dihanyutkan"],"Pangeran Guruminda memimpin bangsa lutung dan menguji ketulusan hati manusia."],
+["L","Penyakit hati dan obat imtaq dalam Lutung Kasarung adalah...",["Menilai dari fisik/status; obatnya taqwa dan ikhlas","Kufur nikmat; obatnya rasa syukur","Tamak dan kikir; obatnya sedekah","Dusta; obatnya kejujuran mutlak"],"Takeaway: Tuhan tidak melihat rupa dan hartamu, melainkan hati dan amal perbuatanmu."],
+["L","Pesan penutup materi legenda tentang iman dan taqwa adalah...",["Tanpa penyangga iman dan taqwa, peradaban dan ambisi akan runtuh menjadi debu","Peradaban modern tidak lagi memerlukan legenda","Ambisi besar adalah kunci kejayaan","Legenda hanya menceritakan masa lalu"],"Slide “Benang Emas yang Tak Pernah Terputus”: legenda juga meramalkan masa depan."],
+
+["S","Tiga seni pertunjukan dalam “Anatomi Mahakarya Sunda” adalah...",["Sisingaan, Kuda Lumping, dan Wayang Golek","Jaipongan, Angklung, dan Degung","Sisingaan, Reog, dan Wayang Kulit","Kuda Lumping, Debus, dan Calung"],"Subjudul slide pembuka menyebut Sisingaan, Kuda Lumping, dan Wayang Golek."],
+["S","Sisingaan masuk dalam spektrum seni yang...",["Fisik dan komunal","Magis dan spiritual","Epik dan filosofis","Klasik istana"],"Sisingaan: perayaan suka cita dan arak-arakan massa."],
+["S","Kuda Lumping masuk dalam spektrum seni yang...",["Magis dan spiritual","Fisik dan komunal","Epik dan filosofis","Komedi dan satir"],"Kuda Lumping: transendensi, bahaya, dan interaksi roh halus."],
+["S","Dalam “Ekosistem Kebutuhan Manusia”, Wayang Golek memenuhi kebutuhan...",["Intelektual: membedah moralitas dan filosofi","Sosial: menyatukan masyarakat","Spiritual: menjembatani dunia fisik dan roh","Fisik: melatih ketahanan jasmani"],"Sosial = Sisingaan, Spiritual = Kuda Lumping, Intelektual = Wayang Golek."],
+["S","Nama lain Sisingaan adalah...",["Kirab Helaran","Arak Dalem","Helaran Kuda","Barongsai Sunda"],"Sisingaan juga dikenal dengan istilah Kirab Helaran."],
+["S","Sisingaan lahir di daerah...",["Subang","Garut","Bandung","Cirebon"],"Sisingaan adalah seni pertunjukan rakyat yang lahir di Subang, Jawa Barat."],
+["S","Siapa yang duduk di atas patung singa dalam formasi Sisingaan?",["Anak kecil sebagai penunggang utama","Seorang pawang","Dalang","Sinden"],"Anak kecil adalah penunggang utama yang duduk di atas patung singa."],
+["S","Berapa orang penggotong patung singa dalam Sisingaan?",["Empat","Dua","Enam","Delapan"],"Empat penggotong memikul patung bersama-sama dan butuh sinkronisasi fisik."],
+["S","Patung singa dalam Sisingaan merepresentasikan...",["Keberanian","Kesuburan","Kekayaan","Kesedihan"],"Patung singa yang dihias adalah medium utama yang melambangkan keberanian."],
+["S","Alat musik pengiring Sisingaan adalah...",["Gendang dan terompet","Degung dan sinden","Kecapi dan suling","Angklung dan rebab"],"Sisingaan diiringi tabuhan intens gendang dan terompet."],
+["S","Mana yang BUKAN momentum penampilan Sisingaan?",["Upacara pemakaman","Acara khitanan","Menyambut tamu penting","HUT Kemerdekaan RI"],"Momentumnya: khitanan, menyambut tamu, hiburan peresmian, dan HUT Kemerdekaan RI."],
+["S","Kuda Lumping berpusat pada...",["Pemanggilan roh halus yang menjadikan manusia medium entitas supernatural","Koreografi tarian yang indah","Sandiwara boneka kayu","Arak-arakan patung singa"],"Berbeda dari seni murni yang mengandalkan koreografi, Kuda Lumping berpusat pada pemanggilan roh halus."],
+["S","Fase pertama dalam Siklus Trance (Kesurupan) adalah...",["Mediumisasi: penari mengundang roh halus hingga kesurupan","Penunggang roh","Kekuatan supernatural","Klimaks fisik"],"Urutan: mediumisasi, penunggang roh, kekuatan supernatural, klimaks fisik."],
+["S","Keanehan pada fase kekuatan supernatural Kuda Lumping adalah...",["Pemeran mampu memakan kaca dan rumput tanpa terluka","Pemeran terbang di atas penonton","Pemeran berbicara dengan banyak suara","Pemeran memikul patung singa"],"Pada fase ini pemeran mampu memakan kaca serta rumput tanpa terluka."],
+["S","Pada fase klimaks fisik Kuda Lumping, pemeran...",["Dicambuk keras layaknya menyambuk kuda sungguhan","Dipikul oleh empat penggotong","Diiringi lantunan sinden","Menirukan suara tokoh wayang"],"Klimaks fisik: pemeran dicambuk dengan keras layaknya menyambuk seekor kuda sungguhan."],
+["S","Siapa yang memimpin dan mengendalikan ritual Kuda Lumping?",["Pawang","Dalang","Sinden","Penggotong"],"Pawang memastikan batas aman antara dunia roh, pemeran, dan penonton tetap terjaga."],
+["S","Apa peran Dalang dalam Wayang Golek?",["Sutradara sekaligus pengisi suara","Penyanyi pengiring musik","Pemimpin ritual kesurupan","Penunggang patung singa"],"Dalang menirukan berbagai jenis suara manusia untuk menghidupkan boneka kayu."],
+["S","Pengiring musikal Wayang Golek adalah...",["Musik Degung dengan vokal Sinden","Gendang dan terompet","Angklung saja","Kecapi tanpa vokal"],"Pementasan diiringi musik Degung lengkap dengan lantunan vokal Sinden."],
+["S","Wayang Golek dipentaskan semalam suntuk pada pukul...",["20.00 – 04.00 pagi","18.00 – 22.00","19.00 – 24.00","22.00 – 06.00"],"Pertunjukan dimulai sekitar 20.00–21.00 dan berlangsung hingga fajar (04.00)."],
+["S","Siapa Purnakawan dalam Wayang Golek dan apa perannya?",["Dawala dan Cepot, pelawak pencair suasana","Rama dan Sinta, tokoh utama epik","Pawang dan penari, penggerak ritual","Anak kecil dan empat pemikul"],"Purnakawan (Dawala & Cepot) adalah kelompok pelawak yang paling dinantikan penonton."]
+];
+const MODES=[["all","Semua topik","40 soal"],["L","Legenda dan cerita rakyat","20 soal"],["S","Seni pertunjukan Jawa Barat","20 soal"]];
+const TOPIC={L:"Legenda",S:"Seni pertunjukan"};
+const AVS=["🦁","🐴","🎭","🦚","🐒","🌋","🎶","🏞️"];
+const BOTS=[["Asep","🐯"],["Neng Ayu","🦋"],["Cepot","😜"],["Dawala","🐻"],["Kang Dedi","🦅"]];
+const TIME=30;
+const $=document.getElementById("app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let st={},prof={name:"",av:AVS[0]},tm=null;
+
+function home(){
+  clearInterval(tm);
+  $.innerHTML=`<h1>Kuis Budaya<br>Jawa Barat 🎭</h1>
+  <p class="sub">Jawab cepat dan benar untuk poin lebih tinggi. Kalahkan lima pemain bot di leaderboard!</p>
+  <div class="panel">
+    <label class="lbl" for="nm">Nama panggilan</label>
+    <input type="text" id="nm" maxlength="14" placeholder="Tulis namamu" value="${esc(prof.name)}">
+    <span class="lbl" id="avl">Pilih avatar</span>
+    <div class="avs" role="group" aria-labelledby="avl">${AVS.map(a=>`<button class="av" aria-pressed="${a===prof.av}" data-a="${a}">${a}</button>`).join("")}</div>
+    <span class="lbl">Pilih topik</span>
+    <div class="modes">${MODES.map(m=>`<button class="mode" data-m="${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join("")}</div>
+  </div>`;
+  $.querySelectorAll(".av").forEach(b=>b.onclick=()=>{prof.av=b.dataset.a;$.querySelectorAll(".av").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{
+    prof.name=document.getElementById("nm").value.trim()||"Pemain";
+    const m=b.dataset.m;start(shuf(Q.filter(q=>m==="all"||q[0]===m)),true);
+  });
+}
+function start(pool,full){
+  st={pool,i:0,score:0,streak:0,best:0,ok:0,wrong:[],full,
+    bots:BOTS.map(b=>({n:b[0],a:b[1],s:0,p:.5+Math.random()*.35}))};
+  show();
+}
+function board(){
+  const r=[{n:prof.name,a:prof.av,s:st.score,me:1},...st.bots.map(b=>({n:b.n,a:b.a,s:b.s}))];
+  return r.sort((x,y)=>y.s-x.s);
+}
+function show(){
+  const q=st.pool[st.i],n=st.pool.length;
+  st.opts=shuf(q[2].map((t,k)=>({t,c:k===0})));
+  st.done=false;st.t0=Date.now();
+  $.innerHTML=`<div class="top"><span class="pill">${st.i+1} / ${n}</span><span class="pill g">⭐ ${st.score}</span>${st.streak>1?`<span class="pill">🔥 ${st.streak}</span>`:""}<span class="sp"></span><div class="ring" id="ring" role="timer" aria-label="Sisa waktu"><b id="tl">${TIME}</b></div></div>
+  <div class="panel"><span class="tag">${TOPIC[q[0]]}</span><div class="q">${esc(q[1])}</div></div>
+  <div class="grid">${st.opts.map((o,k)=>`<button class="opt c${k}" data-k="${k}"><i>${"ABCD"[k]}</i><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div>`;
+  $.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  clearInterval(tm);
+  tm=setInterval(()=>{
+    const left=Math.max(0,TIME-(Date.now()-st.t0)/1000);
+    document.getElementById("tl").textContent=Math.ceil(left);
+    document.getElementById("ring").style.setProperty("--p",(left/TIME*360)+"deg");
+    if(left<=0)answer(-1);
+  },100);
+  window.scrollTo(0,0);
+}
+function answer(k){
+  if(st.done)return;st.done=true;clearInterval(tm);
+  const q=st.pool[st.i],left=Math.max(0,TIME-(Date.now()-st.t0)/1000);
+  const ok=k>=0&&st.opts[k].c;
+  let pts=0;
+  if(ok){st.streak++;st.best=Math.max(st.best,st.streak);st.ok++;pts=500+Math.round(500*left/TIME)+Math.min(st.streak-1,5)*50;st.score+=pts}
+  else{st.streak=0;st.wrong.push({q,pick:k>=0?st.opts[k].t:"(waktu habis)"})}
+  st.bots.forEach(b=>{if(Math.random()<b.p)b.s+=500+Math.round(Math.random()*450)});
+  $.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;
+    if(st.opts[j].c)b.classList.add("right");else if(j===k)b.classList.add("wrong");else b.classList.add("dim");});
+  const last=st.i+1>=st.pool.length,lb=board();
+  const msg=ok?(st.streak>2?`Beruntun ${st.streak}x! 🔥`:"Benar! 🎉"):(k<0?"Waktu habis ⏰":"Belum tepat 😅");
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h2>${msg}${ok?` <span class="pts">+${pts}</span>`:""}</h2><p>${esc(q[3])}</p>
+  <div class="lb">${lb.slice(0,4).map((r,x)=>`<div class="${r.me?"me":""}"><span class="r">${x+1}</span><span>${r.a}</span><span class="n">${esc(r.n)}</span><b>${r.s}</b></div>`).join("")}${lb.findIndex(r=>r.me)>3?`<div class="me"><span class="r">${lb.findIndex(r=>r.me)+1}</span><span>${prof.av}</span><span class="n">${esc(prof.name)}</span><b>${st.score}</b></div>`:""}</div>
+  <div class="btns"><button class="btn" id="nx">${last?"Lihat hasil":"Soal berikutnya"}</button></div></div>`;
+  const nx=document.getElementById("nx");nx.onclick=()=>last?finish():(st.i++,show());
+  nx.scrollIntoView({block:"nearest"});nx.focus({preventScroll:true});
+}
+function finish(){
+  const n=st.pool.length,lb=board(),rank=lb.findIndex(r=>r.me)+1,acc=Math.round(st.ok/n*100);
+  const pod=[lb[1],lb[0],lb[2]].map((r,x)=>`<div class="p${[2,1,3][x]}"><em>${r.a}</em>${esc(r.n)}<br><b>${r.s}</b></div>`).join("");
+  $.innerHTML=`<h1>${rank===1?"Juara 1! 🏆":"Kuis selesai!"}</h1>
+  <p class="sub">${esc(prof.name)}, kamu di peringkat ${rank} dari ${lb.length} pemain.</p>
+  <div class="panel"><div class="big">${st.score}</div><p style="margin:2px 0 0;color:var(--muted)">poin &middot; ${st.ok} dari ${n} benar (${acc}%) &middot; streak terbaik ${st.best}</p>
+  <div class="pod">${pod}</div>
+  <div class="lb">${lb.map((r,x)=>`<div class="${r.me?"me":""}"><span class="r">${x+1}</span><span>${r.a}</span><span class="n">${esc(r.n)}</span><b>${r.s}</b></div>`).join("")}</div>
+  <div class="btns">${st.wrong.length?`<button class="btn" id="redo">Ulangi ${st.wrong.length} soal salah</button>`:""}<button class="btn alt" id="again">Menu utama</button></div></div>
+  ${st.wrong.length?`<h2 style="margin:24px 0 4px">Soal yang salah</h2>${st.wrong.map(w=>`<div class="rv"><b>${esc(w.q[1])}</b><span class="w">Jawabanmu: ${esc(w.pick)}</span><br><span class="a">Benar: ${esc(w.q[2][0])}</span><small>${esc(w.q[3])}</small></div>`).join("")}`:""}`;
+  document.getElementById("again").onclick=home;
+  const r=document.getElementById("redo");if(r)r.onclick=()=>start(shuf(st.wrong.map(w=>w.q)),false);
+  window.scrollTo(0,0);
+  if(rank<=3&&!matchMedia("(prefers-reduced-motion: reduce)").matches)confetti();
+}
+function confetti(){
+  const c=document.getElementById("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#ffc83d","#e5484d","#3b6fe0","#1f9d63","#fff"];
+  const p=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,w:6+Math.random()*6,r:Math.random()*6,c:cols[Math.random()*5|0]}));
+  let f=0;(function a(){x.clearRect(0,0,c.width,c.height);p.forEach(o=>{o.y+=o.v;o.r+=.1;x.save();x.translate(o.x,o.y);x.rotate(o.r);x.fillStyle=o.c;x.fillRect(0,0,o.w,o.w*.6);x.restore()});if(++f<220)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})();
+}
+document.addEventListener("keydown",e=>{
+  if(!st.opts||!document.querySelector(".opt"))return;
+  const k="1234".indexOf(e.key);
+  if(k>-1&&!st.done)answer(k);
+});
+home();
+</script>
+</body>
+</html>
